@@ -25,3 +25,24 @@ def backup(ledger_only=False):
     finally:
         process.stdout.close()
         if process.poll() is None: process.kill();process.wait()
+
+
+def verify_backup():
+    """Authenticate an encrypted pg_dump stream without writing plaintext."""
+    key = bytes.fromhex(read_secret('POWERALL_BACKUP_KEY', 64).decode())
+    source = sys.stdin.buffer
+    if source.read(18) != b'POWERALL-BACKUP-1\n':
+        raise ValueError('Invalid Powerall backup header.')
+    decryptor = Cipher(algorithms.AES(key), modes.GCM(source.read(12))).decryptor()
+    # Retain the final 16 bytes for the GCM authentication tag.
+    tail = source.read(16)
+    prefix = b''
+    while chunk := source.read(65536):
+        block = tail + chunk
+        tail = block[-16:]
+        plaintext = decryptor.update(block[:-16])
+        if len(prefix) < 5:
+            prefix += plaintext[:5 - len(prefix)]
+    decryptor.finalize_with_tag(tail)
+    if prefix != b'PGDMP':
+        raise ValueError('Expected a PostgreSQL custom archive.')

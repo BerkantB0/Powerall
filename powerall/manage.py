@@ -24,6 +24,7 @@ def main():
     invite = sub.add_parser('invite'); invite.add_argument('--hours', type=int, default=48)
     reset = sub.add_parser('reset-password'); reset.add_argument('username')
     sub.add_parser('backup')
+    sub.add_parser('verify-backup')
     sub.add_parser('backup-erasures')
     sub.add_parser('migrate')
     sub.add_parser('status')
@@ -31,6 +32,9 @@ def main():
     sub.add_parser('apply-erasures')
     sub.add_parser('secure-restored-accounts')
     args = parser.parse_args()
+    if args.command == 'verify-backup':
+        from .backup import verify_backup
+        return verify_backup()
     store = accounts()
     try:
         if args.command == 'migrate':

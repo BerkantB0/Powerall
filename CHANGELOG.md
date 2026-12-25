@@ -1,6 +1,12 @@
 # Changelog
 
-## 0.2.1 — Unreleased
+## 0.2.2 — Unreleased
+
+- Update Next.js, dashboard dependencies and container runtimes for security fixes.
+- Protect PostgreSQL 17 updates with encrypted, authenticated backups and checks for the original cluster and data volume.
+- Add scheduled dependency updates and automated dependency and container scans.
+
+## 0.2.1
 
 - Prepare the project for public release under the MIT License.
 - Replace development transcripts and account-specific examples with concise user, hosting, contribution and security documentation.
