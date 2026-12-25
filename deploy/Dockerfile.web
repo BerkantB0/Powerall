@@ -1,4 +1,4 @@
-FROM node:24.24.0-bookworm-slim AS build
+FROM node:26.15.1-bookworm-slim AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY dashboard/package.json dashboard/package-lock.json ./
@@ -9,7 +9,7 @@ RUN mkdir /third-party-licenses && find node_modules -type f \
     \( -iname 'license*' -o -iname 'notice*' -o -iname 'copying*' \) \
     -exec cp --parents -t /third-party-licenses {} +
 
-FROM node:24.24.0-bookworm-slim AS runtime
+FROM node:26.15.1-bookworm-slim AS runtime
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
