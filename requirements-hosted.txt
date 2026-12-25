@@ -1,5 +1,5 @@
 cryptography==50.0.1
-gunicorn==26.2.0
+gunicorn==27.0.1
 cffi==2.1.1
 packaging==26.3
 pycparser==3.0
